@@ -28,7 +28,7 @@ Keyin qosımshanı botıń tómengi shep múyeshindegi **Qarız dápteri** túym
 
 **Paydalı:**
 - **Tolıq** túymesi arqalı tovarlar dizimin (atı, sanı, bahası) hám chek súwretin qosasız.
-- **Bólip tólew** túymesi arqalı summanı bir neshe aǵa bóliwińiz múmkin. Mısalı, 1 200 000 swmdı 4 ayǵa 300 000 nan bóliń.
+- **Bólip tólew** túymesi arqalı summanı bir neshe ayǵa bóliwińiz múmkin. Mısalı, 1 200 000 swmdı 4 ayǵa 300 000 swmnan bóliń.
 - Klienttiń qarızı limitten asıp ketse, múddeti ótken qarızı bolsa yamasa ol qara dizimde bolsa, qosımsha sizge eskertiw beredi.
 
 ---
