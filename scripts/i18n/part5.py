@@ -81,3 +81,6 @@ for k, v in {
   "error": ("Qátelik júz berdi.", "Xatolik yuz berdi.", "Ошибка.", "Error."),
 }.items():
     a("err." + k, *v)
+
+a("adm.del_shop_q", "DÍQQAT: dúkan hám onıń BARLÍQ maǵlıwmatları qaytarıp bolmaytuǵın etip óshiriledi. Tastıyıqlaw ushın dúkan atın dál jazıń: {name}", "DIQQAT: do'kon va uning BARCHA ma'lumotlari qaytarib bo'lmaydigan qilib o'chiriladi. Tasdiqlash uchun do'kon nomini aynan yozing: {name}", "ВНИМАНИЕ: магазин и ВСЕ его данные будут удалены безвозвратно. Для подтверждения введите название: {name}", "WARNING: the shop and ALL its data will be deleted permanently. Type the shop name to confirm: {name}")
+a("err.confirm_name", "Dúkan atı sáykes kelmedi — óshirilmedi.", "Do'kon nomi mos kelmadi — o'chirilmadi.", "Название не совпало — не удалено.", "Name didn't match — not deleted.")

@@ -65,7 +65,15 @@ function Admin() {
                 <button className="btn sm payb" onClick={() => setSheet({ pay: s })}>✅ {t("adm.paid")}</button>
                 <button className="btn sm" onClick={async () => { if (await ask(s.blocked ? t("adm.unblock_q") : t("adm.block_q"), { danger: !s.blocked })) patch(s.id, { blocked: !s.blocked }); }}>{s.blocked ? t("adm.unblock") : t("adm.block")}</button>
                 {s.owner_phone && <a className="btn sm" href={`tel:+${s.owner_phone}`}>📞</a>}
-                {s.is_demo && <button className="btn sm danger" onClick={async () => { if (await ask(t("adm.del_demo_q"), { danger: true })) { await api(`/api/admin/shops/${s.id}`, { method: "DELETE" }); load(); } }}>🗑 {t("adm.del_demo")}</button>}
+                {s.is_demo ? (
+                  <button className="btn sm danger" onClick={async () => { if (await ask(t("adm.del_demo_q"), { danger: true })) { await api(`/api/admin/shops/${s.id}`, { method: "DELETE" }); load(); } }}>🗑 {t("adm.del_demo")}</button>
+                ) : (
+                  <button className="btn sm danger" onClick={async () => {
+                    const typed = window.prompt(t("adm.del_shop_q", { name: s.name }));
+                    if (typed === null) return;
+                    try { await api(`/api/admin/shops/${s.id}?confirm=${encodeURIComponent(typed)}`, { method: "DELETE" }); toast(t("c.deleted")); load(); } catch (e) { toast(errMsg(e), true); }
+                  }}>🗑</button>
+                )}
               </div>
             </div>
           );

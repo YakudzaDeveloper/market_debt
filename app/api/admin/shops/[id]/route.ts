@@ -29,11 +29,16 @@ export const PATCH = route(async (req: NextRequest, { params }) => {
   return { ok: true };
 });
 
+/** Do'konni butunlay o'chirish: demo — darhol; oddiy do'kon — nomini aynan yozib tasdiqlash kerak. */
 export const DELETE = route(async (req: NextRequest, { params }) => {
   await requireSuper(req);
   const id = Number((await params).id);
-  const [s] = await sql`select is_demo from shops where id=${id}`;
-  if (!s?.is_demo) throw new HttpError(400, "only_demo");
+  const confirmName = new URL(req.url).searchParams.get("confirm") || "";
+  const [s] = await sql`select is_demo, name from shops where id=${id}`;
+  if (!s) throw new HttpError(404, "not_found");
+  if (!s.is_demo && confirmName.trim() !== s.name.trim()) throw new HttpError(400, "confirm_name");
+  await sql`delete from audit_log where shop_id=${id}`;
+  await sql`delete from images where shop_id=${id}`;
   await sql`delete from shops where id=${id}`;
   return { ok: true };
 });
