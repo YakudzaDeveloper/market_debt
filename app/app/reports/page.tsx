@@ -4,6 +4,7 @@ import { useApp, api, apiBlob } from "@/components/app-context";
 import { Topbar, Spinner, Money } from "@/components/ui";
 import { MonthlyBars, AgingBars, TopDebtors } from "@/components/charts";
 import { IDownload } from "@/components/icons";
+import { Stats } from "@/components/stats";
 
 export default function Reports() {
   const { t, toast, errMsg } = useApp();
@@ -14,6 +15,7 @@ export default function Reports() {
     <>
       <Topbar title={t("nav.reports")} back="/app/more" />
       <div className="main stack">
+        <Stats />
         <div className="card">
           <h2>{t("rep.export")}</h2>
           <p className="small muted" style={{ marginTop: 0 }}>{t("rep.export_hint")}</p>
