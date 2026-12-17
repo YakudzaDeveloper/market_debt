@@ -67,3 +67,23 @@ a("bot.sub_paid", "«{shop}» ushın tólem qabıllandı. Abonement {date} sheke
 a("bot.support", "Járdem: {contact}", "Yordam: {contact}", "Поддержка: {contact}", "Support: {contact}")
 a("bot.admin_expiring", "Abonementi pitip atırǵan dúkanlar:", "Obunasi tugayotgan do'konlar:", "Магазины с истекающей подпиской:", "Shops with expiring subscriptions:")
 a("bot.login_code", "🔐 Saytqa kiriw kodı: {code}\nKodtı hesh kimge aytpań. Ol 5 minut isleydi.", "🔐 Saytga kirish kodi: {code}\nKodni hech kimga aytmang. U 5 daqiqa amal qiladi.", "🔐 Код для входа на сайт: {code}\nНикому не сообщайте его. Действует 5 минут.", "🔐 Your sign-in code: {code}\nDon't share it with anyone. Valid for 5 minutes.")
+
+# statistika: kun / hafta / oy / kalendar
+a("stat.title", "Statistika hám kalendar", "Statistika va kalendar", "Статистика и календарь", "Statistics and calendar")
+a("stat.tab_day", "Kún", "Kun", "День", "Day")
+a("stat.tab_week", "Hápte", "Hafta", "Неделя", "Week")
+a("stat.tab_month", "Ay", "Oy", "Месяц", "Month")
+a("stat.tab_cal", "Kalendar", "Kalendar", "Календарь", "Calendar")
+a("stat.now", "Búgin", "Bugun", "Сегодня", "Today")
+a("stat.expected", "Tólew kútilgen", "To'lov kutilgan", "Ожидалось к оплате", "Payments due")
+a("stat.payers", "{n} klient tólegen", "{n} mijoz to'lagan", "заплатили: {n}", "{n} customers paid")
+a("stat.daily", "Kúnlik ketiw", "Kunma-kun", "По дням", "Day by day")
+a("stat.empty_day", "Bul kúni háreket bolmaǵan", "Bu kunda harakat bo'lmagan", "В этот день ничего не было", "Nothing happened on this day")
+a("stat.due_day", "Tólew múddeti bar klientler", "To'lov muddati bor mijozlar", "Срок оплаты у клиентов", "Customers with payment due")
+a("stat.paid_day", "Alınǵan tólemler", "Qabul qilingan to'lovlar", "Принятые оплаты", "Payments received")
+a("stat.given_day", "Berilgen nasiyalar", "Berilgan nasiyalar", "Выданные в долг", "Credit given")
+a("stat.cal_hint", "Qızıl nokat — tólew múddeti bar, jasıl — pul alınǵan. Kúndi basıń.", "Qizil nuqta — to'lov muddati bor, yashil — pul olingan. Kunni bosing.", "Красная точка — срок оплаты, зелёная — получены деньги. Нажмите на день.", "Red dot — payment due, green — money received. Tap a day.")
+for i, (k, u, r, e) in enumerate([
+    ("Dú", "Du", "Пн", "Mo"), ("Si", "Se", "Вт", "Tu"), ("Sá", "Cho", "Ср", "We"), ("Pi", "Pa", "Чт", "Th"),
+    ("Ju", "Ju", "Пт", "Fr"), ("Se", "Sha", "Сб", "Sa"), ("Ek", "Ya", "Вс", "Su")], start=1):
+    a(f"wd.{i}", k, u, r, e)
